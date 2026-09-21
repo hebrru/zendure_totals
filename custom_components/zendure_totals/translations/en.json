@@ -1,0 +1,14 @@
+{
+  "title": "Zendure Totals",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zendure Totals",
+        "description": "Create an automatic aggregate of devices from {source}. Added or removed batteries and SolarFlow units are rediscovered automatically."
+      }
+    },
+    "abort": {
+      "already_configured": "Zendure Totals is already configured."
+    }
+  }
+}

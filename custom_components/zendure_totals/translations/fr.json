@@ -1,0 +1,14 @@
+{
+  "title": "Zendure Totals",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zendure Totals",
+        "description": "Crée un agrégateur automatique des appareils de {source}. Les batteries et SolarFlow ajoutés ou supprimés sont redécouverts automatiquement."
+      }
+    },
+    "abort": {
+      "already_configured": "Zendure Totals est déjà configuré."
+    }
+  }
+}
