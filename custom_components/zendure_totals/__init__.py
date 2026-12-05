@@ -7,7 +7,7 @@ from homeassistant.core import HomeAssistant
 
 DOMAIN = "zendure_totals"
 SOURCE_DOMAIN = "zendure_ha"
-INTEGRATION_VERSION = "1.1.2"
+INTEGRATION_VERSION = "1.1.3"
 PLATFORMS: list[Platform] = [Platform.SENSOR]
 
 
