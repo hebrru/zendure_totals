@@ -4,7 +4,7 @@
 
 Intégration Home Assistant pour centraliser les appareils Zendure exposés par [Zendure HA](https://github.com/Zendure/Zendure-HA). Licence MIT.
 
-## Version 1.2.0 RC 1
+## Version 1.2.0 RC 2
 
 - Totaux dynamiques de capacité, niveau de charge, énergie et puissance.
 - Fiches et entités natives répliquées des SolarFlow et batteries ; les commandes existantes sont déléguées à Zendure HA.
