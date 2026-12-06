@@ -1,5 +1,7 @@
 # Zendure Totals
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Soutenir-FFDD00)](https://buymeacoffee.com/herbru01d)
+
 Zendure Totals est une intégration Home Assistant qui agrège les données des
 appareils SolarFlow exposées par l’intégration `zendure_ha`. Elle calcule le niveau
 de charge global, les puissances de charge et de décharge, la capacité totale et
@@ -19,3 +21,7 @@ l’énergie stockée. Les totaux suivent les appareils détectés dans Home Ass
 
 Pour signaler un problème, ouvre un [ticket GitHub](https://github.com/hebrru/zendure_totals/issues).
 Indique les versions de Home Assistant, de Zendure HA et de Zendure Totals.
+
+## Soutenir le projet
+
+[Buy Me a Coffee](https://buymeacoffee.com/herbru01d)
