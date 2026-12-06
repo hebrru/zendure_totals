@@ -523,6 +523,8 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Zendure Totals sensors from the integration config entry."""
+    from .official_mirror import setup_mirrors
+    setup_mirrors(hass, entry, async_add_entities, 'sensor')
     _migrate_legacy_registry_entries(hass)
     manager: ZendureTotalsManager = hass.data[DOMAIN][entry.entry_id]
     async_add_entities(
@@ -538,6 +540,24 @@ async def async_setup_entry(
             ZendureSolarFlowCountSensor(manager),
         ]
     )
+
+    # A missing optional Cloud dependency must not disable local totals.
+    try:
+        from .cloud_sensor import ZendureCloudStatusSensor
+    except ImportError:
+        _LOGGER.warning("Optional Zendure Cloud diagnostic unavailable")
+    else:
+        async_add_entities([ZendureCloudStatusSensor(entry)])
+
+    from .hems_sensor import observation_sensors
+    from .recharge import RechargeMonitoringSensor
+
+    async_add_entities(observation_sensors())
+    async_add_entities([RechargeMonitoringSensor(manager.recharge_monitoring)], True)
+    if entry.options.get("experimental_priority_charge") is True:
+        async_add_entities([ChargeReadinessSensor(manager)])
+
+
 
 
 class ZendureBaseSensor(SensorEntity):
@@ -804,3 +824,34 @@ class ZendureSolarFlowCountSensor(ZendureBaseSensor):
             "source_domain": SOURCE_DOMAIN,
             "source_device_count": len(self.manager.source_device_ids),
         }
+
+class ChargeReadinessSensor(SensorEntity):
+    """Report recharge preflight without issuing any power or HEMS command."""
+    _attr_has_entity_name = True
+    _attr_name = "Diagnostic recharge"
+    _attr_unique_id = "charge_readiness"
+    _attr_icon = "mdi:clipboard-check-outline"
+    _attr_should_poll = True
+    _attr_native_value = "Initialisation"
+    _attr_device_info = DeviceInfo(identifiers={(DOMAIN, "totals")}, name="Zendure Totals", sw_version=INTEGRATION_VERSION)
+
+    def __init__(self, manager):
+        self.manager = manager
+
+    async def async_update(self):
+        controller = getattr(self.manager, "priority_charge", None)
+        if controller is None:
+            return
+        result = controller.diagnostic()
+        rows = result.get("appareils", [])
+        self._attr_extra_state_attributes = result
+        if result.get("session_active"):
+            self._attr_native_value = "Session de recharge en cours"
+        elif result.get("restaurations"):
+            self._attr_native_value = "Restauration en attente"
+        elif result.get("blocage_global") or any("blocage" in row for row in rows):
+            self._attr_native_value = "Bloqué"
+        elif not all(row.get("transition_autorisee") for row in rows):
+            self._attr_native_value = "Attente marge réseau"
+        else:
+            self._attr_native_value = "Prêt"

@@ -13,6 +13,14 @@ class ZendureTotalsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Zendure Totals."""
 
     VERSION = 1
+    MINOR_VERSION = 2
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        from .cloud_options import ZendureTotalsOptionsFlow
+
+        return ZendureTotalsOptionsFlow()
 
     async def async_step_user(self, user_input=None):
         """Create Zendure Totals from the UI."""

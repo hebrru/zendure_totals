@@ -1,0 +1,20 @@
+start_priority_charge:
+  name: Recharge prioritaire Zendure
+  description: Demande une recharge supervisée avec priorité à la consommation de la maison.
+  fields:
+    target:
+      name: Cible
+      required: true
+      selector:
+        number:
+          min: 5
+          max: 100
+          unit_of_measurement: "%"
+    source:
+      name: Origine
+      required: true
+      selector:
+        select:
+          options:
+            - Manuel
+            - Vigilance météo

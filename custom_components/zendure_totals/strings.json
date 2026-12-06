@@ -10,5 +10,100 @@
     "abort": {
       "already_configured": "Zendure Totals est déjà configuré."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zendure Cloud connection",
+        "description": "Enable the account test to sign in with your Zendure email and password. Select Disabled for the Cloud Key connection if you only want to test the account. The test reads the HEMS systems once and may sign out another session. Enabling switches stores Zendure credentials in Home Assistant configuration so it can reconnect after a restart.",
+        "data": {
+          "cloud_mode": "Connection mode",
+          "cloud_key": "Cloud Key (manual mode)",
+          "hems_account_enabled": "Test Zendure account sign-in",
+          "hems_account_region": "Account server",
+          "hems_account_user": "Zendure account",
+          "hems_account_password": "Zendure password",
+          "hems_control_enabled": "Enable HEMS switches",
+          "experimental_priority_charge": "Experimental priority charging (opt-in)",
+          "charge_grid_fast": "3CT signed net power (W)",
+          "charge_grid_active": "Meter signed active net power (W or kW)",
+          "charge_grid_voltage": "Meter voltage (V)",
+          "charge_grid_current": "Meter current (A)"
+        }
+      }
+    },
+    "error": {
+      "missing_key": "No Cloud Key found. Configure Zendure HA or use manual mode.",
+      "malformed_key": "Invalid Cloud Key or unrecognized server.",
+      "ambiguous_key": "Multiple Cloud Keys found. Use manual mode.",
+      "source_unavailable": "Compatible Zendure HA protocol unavailable.",
+      "api_rejected": "Cloud authorization refused.",
+      "cannot_connect": "Cannot reach Zendure Cloud.",
+      "invalid_response": "Unexpected Cloud response.",
+      "invalid_mode": "Invalid mode.",
+      "hems_authorization_required": "HEMS account authorization refused. No commands sent. Check credentials or disable the test.",
+      "hems_unavailable": "HEMS connection unavailable. No commands sent.",
+      "hems_unavailable_after_login": "Zendure sign-in succeeded. Reading the list of HEMS systems failed.",
+      "hems_no_system": "No HEMS systems accessible with this account.",
+      "hems_credentials_missing": "Enter your Zendure account and password.",
+      "hems_login_refused": "Zendure rejected account login. No HEMS request sent.",
+      "hems_access_refused": "Account login succeeded, but HEMS access was denied.",
+      "hems_rate_limited": "Zendure is rate limiting requests. Do not retry immediately.",
+      "hems_invalid_login_response": "Zendure did not return a usable session.",
+      "hems_login_bad_request": "Zendure rejected the login request format (400). See the HEMS diagnostic in the logs.",
+      "hems_read_bad_request": "Zendure sign-in succeeded. Zendure rejected the HEMS list request (HTTP 400).",
+      "hems_verification_required": "Zendure requires additional verification. Use the official app.",
+      "hems_no_solarflow": "No locally discovered SolarFlow matches the HEMS inventory.",
+      "hems_inventory_unavailable": "The HEMS battery inventory could not be read.",
+      "charge_config_invalid": "Configure the four meter sensors and HEMS control."
+    }
+  },
+  "selector": {
+    "cloud_mode": {
+      "options": {
+        "disabled": "Disabled (local only)",
+        "existing": "Reuse Zendure HA key",
+        "manual": "Enter key manually"
+      }
+    },
+    "hems_account_region": {
+      "options": {
+        "eu": "Europe",
+        "v2": "Global"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cloud_status": {
+        "name": "Zendure Cloud status",
+        "state": {
+          "disabled": "Disabled",
+          "connected": "Connected",
+          "missing_key": "Missing key",
+          "malformed_key": "Invalid key",
+          "ambiguous_key": "Multiple keys",
+          "source_unavailable": "Source unavailable",
+          "api_rejected": "Access refused",
+          "cannot_connect": "Cannot connect",
+          "invalid_response": "Invalid response",
+          "invalid_mode": "Invalid mode"
+        }
+      },
+      "hems_observed": {
+        "name": "Observed HEMS activity"
+      },
+      "calibration_active": {
+        "name": "Reported active calibrations"
+      },
+      "next_calibration_estimate": {
+        "name": "Next estimated calibration"
+      }
+    },
+    "switch": {
+      "hems_membership": {
+        "name": "Add to HEMS"
+      }
+    }
   }
 }

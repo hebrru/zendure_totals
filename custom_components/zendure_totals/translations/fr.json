@@ -10,5 +10,100 @@
     "abort": {
       "already_configured": "Zendure Totals est déjà configuré."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Connexion Cloud Zendure",
+        "description": "Activez le test pour vous connecter avec votre e-mail et votre mot de passe Zendure. Choisissez le mode Désactivé si vous souhaitez tester uniquement le compte, sans clé cloud. Le test lit les systèmes HEMS une fois et peut déconnecter une autre session. Pour les interrupteurs, Home Assistant conserve les identifiants Zendure dans sa configuration pour reconnecter le compte après un redémarrage.",
+        "data": {
+          "cloud_mode": "Mode de connexion",
+          "cloud_key": "Clé Cloud (mode manuel)",
+          "hems_account_enabled": "Tester la connexion au compte Zendure",
+          "hems_account_region": "Serveur du compte",
+          "hems_account_user": "Identifiant Zendure",
+          "hems_account_password": "Mot de passe Zendure",
+          "hems_control_enabled": "Activer les interrupteurs HEMS",
+          "experimental_priority_charge": "Recharge expérimentale (opt-in)",
+          "charge_grid_fast": "3CT : puissance nette (W)",
+          "charge_grid_active": "Compteur : puissance active nette (W ou kW)",
+          "charge_grid_voltage": "Compteur : tension (V)",
+          "charge_grid_current": "Compteur : courant (A)"
+        }
+      }
+    },
+    "error": {
+      "missing_key": "Clé Cloud manquante. Configurez Zendure HA ou choisissez le mode manuel.",
+      "malformed_key": "Clé Cloud invalide ou serveur non reconnu.",
+      "ambiguous_key": "Plusieurs clés Cloud sont configurées. Sélectionnez le mode manuel.",
+      "source_unavailable": "Le protocole Zendure HA compatible est indisponible.",
+      "api_rejected": "Clé refusée par Zendure.",
+      "cannot_connect": "Impossible de joindre le Cloud Zendure.",
+      "invalid_response": "Réponse inattendue du Cloud.",
+      "invalid_mode": "Mode de connexion invalide.",
+      "hems_authorization_required": "Connexion compte HEMS refusée. Aucun ordre envoyé. Vérifiez le compte ou désactivez ce test.",
+      "hems_unavailable": "Connexion HEMS indisponible. Aucun ordre envoyé.",
+      "hems_unavailable_after_login": "Connexion au compte Zendure réussie. La lecture de la liste des systèmes HEMS a échoué.",
+      "hems_no_system": "Aucun système HEMS accessible avec ce compte.",
+      "hems_credentials_missing": "Renseignez votre identifiant et votre mot de passe Zendure.",
+      "hems_login_refused": "Le serveur Zendure refuse la connexion au compte. Aucun accès HEMS demandé.",
+      "hems_access_refused": "Connexion au compte réussie, mais l'accès HEMS est refusé.",
+      "hems_rate_limited": "Zendure limite les tentatives. Ne relancez pas immédiatement.",
+      "hems_invalid_login_response": "Zendure n'a pas fourni de session utilisable.",
+      "hems_login_bad_request": "Zendure rejette le format de connexion (400). Consultez le diagnostic HEMS dans les journaux.",
+      "hems_read_bad_request": "Connexion au compte Zendure réussie. Zendure rejette la demande de liste HEMS (HTTP 400).",
+      "hems_verification_required": "Zendure demande une vérification supplémentaire. Utilisez l'application officielle.",
+      "hems_no_solarflow": "Aucun SolarFlow détecté localement ne correspond à la liste HEMS.",
+      "hems_inventory_unavailable": "Impossible de lire la liste des batteries HEMS.",
+      "charge_config_invalid": "Configurer les 4 capteurs et le contrôle HEMS."
+    }
+  },
+  "selector": {
+    "cloud_mode": {
+      "options": {
+        "disabled": "Désactivée (local uniquement)",
+        "existing": "Réutiliser la clé de Zendure HA",
+        "manual": "Saisir une clé manuellement"
+      }
+    },
+    "hems_account_region": {
+      "options": {
+        "eu": "Europe",
+        "v2": "Global"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cloud_status": {
+        "name": "État Cloud Zendure",
+        "state": {
+          "disabled": "Désactivé",
+          "connected": "Connecté",
+          "missing_key": "Clé manquante",
+          "malformed_key": "Clé invalide",
+          "ambiguous_key": "Plusieurs clés",
+          "source_unavailable": "Intégration source indisponible",
+          "api_rejected": "Accès refusé",
+          "cannot_connect": "Connexion impossible",
+          "invalid_response": "Réponse invalide",
+          "invalid_mode": "Mode invalide"
+        }
+      },
+      "hems_observed": {
+        "name": "Activite HEMS observee"
+      },
+      "calibration_active": {
+        "name": "Calibrations signalees"
+      },
+      "next_calibration_estimate": {
+        "name": "Prochaine calibration estimee"
+      }
+    },
+    "switch": {
+      "hems_membership": {
+        "name": "Ajouter au HEMS"
+      }
+    }
   }
 }

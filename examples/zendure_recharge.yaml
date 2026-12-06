@@ -1,0 +1,96 @@
+# Optional experimental feature. Do not install until meter wiring and protection are verified.
+input_number:
+  zendure_orage_cible:
+    name: Cible de recharge manuelle
+    min: 5
+    max: 100
+    step: 5
+    initial: 80
+    unit_of_measurement: '%'
+    mode: slider
+    icon: mdi:battery-charging
+  zendure_tempete_cible:
+    name: Cible de recharge avant tempête
+    min: 5
+    max: 100
+    step: 5
+    initial: 80
+    unit_of_measurement: '%'
+    mode: slider
+input_boolean:
+  zendure_tempete_auto:
+    name: Recharge automatique avant tempête
+    initial: false
+  zendure_tempete_traitee:
+    name: Vigilance Zendure traitée
+  zendure_recharge_arret:
+    name: Arrêt demandé de la recharge Zendure
+  zendure_vigilance_externe:
+    name: Zendure - alerte météo externe
+    initial: false
+input_text:
+  zendure_recharge_statut:
+    name: État de la recharge Zendure
+    max: 255
+script:
+  zendure_preparer_recharge_orage:
+    alias: Démarrer la recharge manuelle
+    icon: mdi:battery-charging
+    mode: single
+    sequence:
+    - action: script.zendure_recharge_sequence
+      data:
+        target: '{{ states(''input_number.zendure_orage_cible'') | int(80) }}'
+        source: Manuel
+  zendure_recharge_stop:
+    alias: Arrêter la recharge Zendure
+    icon: mdi:stop-circle-outline
+    mode: single
+    sequence:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.zendure_recharge_arret
+  zendure_recharge_sequence:
+    alias: Zendure — recharge avec priorité à la maison
+    mode: single
+    sequence:
+    - action: zendure_totals.start_priority_charge
+      data:
+        target: '{{ target | int(80) }}'
+        source: '{{ source }}'
+automation:
+- id: zendure_recharge_vigilance_meteo
+  alias: Zendure — recharge avant tempête
+  mode: single
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_boolean.zendure_vigilance_externe
+    - input_boolean.zendure_tempete_auto
+    - script.zendure_recharge_sequence
+    to: null
+  - trigger: time_pattern
+    minutes: /5
+  actions:
+  - choose:
+    - conditions: '{{ is_state(''input_boolean.zendure_vigilance_externe'', ''off'')
+        }}'
+      sequence:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.zendure_tempete_traitee
+    - conditions: "{{ is_state('input_boolean.zendure_vigilance_externe', 'on')\n\
+        \  and is_state('input_boolean.zendure_tempete_auto', 'on')\n  and is_state('input_boolean.zendure_tempete_traitee',\
+        \ 'off')\n  and is_state('script.zendure_recharge_sequence', 'off') }}\n"
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.zendure_tempete_traitee
+      - action: homeassistant.save_persistent_states
+      - action: script.turn_on
+        target:
+          entity_id: script.zendure_recharge_sequence
+        data:
+          variables:
+            target: '{{ states(''input_number.zendure_tempete_cible'') | int(80) }}'
+            source: Vigilance météo
