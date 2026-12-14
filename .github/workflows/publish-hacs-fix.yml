@@ -1,0 +1,33 @@
+name: Publish validated HACS registry fix
+on:
+  push:
+    branches:
+      - automation/publish-hacs-fix-20261214
+    paths:
+      - .github/workflows/publish-hacs-fix.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'hebrru/zendure_totals'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: hebrru/zendure_totals
+    steps:
+      - name: Publish only the validated commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          stable=d8edfad480d8536b07ea47a902f5364ce5150f51
+          candidate=d7656c0da05ec59a0534986d4b20a7a628b06c17
+          test "$(gh api repos/$GH_REPO/git/ref/heads/main --jq .object.sha)" = "$stable"
+          test "$(gh api repos/$GH_REPO/git/ref/heads/release/1.2.0-rc.3 --jq .object.sha)" = "$candidate"
+          for entry in "49277148659:$stable" "49277233928:$candidate"; do
+            id=${entry%%:*}
+            sha=${entry#*:}
+            test "$(gh api repos/$GH_REPO/actions/runs/$id --jq .head_sha)" = "$sha"
+            test "$(gh api repos/$GH_REPO/actions/runs/$id --jq .conclusion)" = success
+          done
+          gh release create v1.1.5 --target "$stable" --latest --title "Zendure Totals 1.1.5" --notes "Preserve user-owned Template entities. Remove automatic legacy registry deletion and document optional manual migration. HACS and Hassfest passed. Energy calculations unchanged."
+          gh release create v1.2.0-rc.3 --target "$candidate" --prerelease --title "Zendure Totals 1.2.0 RC3" --notes "Apply the same registry safety correction to the release candidate. Experimental charging remains opt-in. HACS and Hassfest passed."
