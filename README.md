@@ -25,3 +25,18 @@ Indique les versions de Home Assistant, de Zendure HA et de Zendure Totals.
 ## Soutenir le projet
 
 [Buy Me a Coffee](https://buymeacoffee.com/herbru01d)
+
+## Migration depuis les anciens capteurs Template
+
+Zendure Totals ne modifie ni ne supprime les entités créées par une autre intégration. Pour réutiliser les anciens identifiants, sauvegardez votre configuration et vérifiez les automatisations et tableaux de bord concernés.
+
+Supprimez manuellement les définitions Template concernées (YAML ou interface), rechargez l'intégration Template, puis retirez vous-même les éventuelles entrées orphelines du registre des entités. Faites cette opération avant d'ajouter Zendure Totals, ou renommez manuellement ses nouvelles entités une fois les anciens identifiants libérés.
+
+Identifiants historiques concernés :
+
+- `sensor.zendure_batterie_charge_totale`
+- `sensor.zendure_puissance_entree_totale`
+- `sensor.zendure_puissance_sortie_totale`
+- `sensor.zendure_temps_restant_ui`
+
+Cette migration est facultative : vous pouvez conserver vos capteurs Template et utiliser les nouveaux identifiants attribués par Home Assistant. La suppression ou le renommage d'une entité peut affecter ses réglages et son historique.

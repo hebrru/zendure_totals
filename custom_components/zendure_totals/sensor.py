@@ -31,13 +31,6 @@ from . import DOMAIN, INTEGRATION_VERSION, SOURCE_DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
-LEGACY_ENTITIES: dict[str, str] = {
-    "sensor.zendure_batterie_charge_totale": "zendure_batterie_charge_totale",
-    "sensor.zendure_puissance_entree_totale": "zendure_puissance_entree_totale",
-    "sensor.zendure_puissance_sortie_totale": "zendure_puissance_sortie_totale",
-    "sensor.zendure_temps_restant_ui": "zendure_temps_restant_ui",
-}
-
 MODEL_CAPACITY_KWH: dict[str, float] = {
     "AB1000": 0.96,
     "AB1000S": 0.96,
@@ -499,31 +492,12 @@ class ZendureTotalsManager:
         }
 
 
-def _migrate_legacy_registry_entries(hass: HomeAssistant) -> None:
-    """Remove only the four obsolete template entries so their IDs are reused."""
-    registry = er.async_get(hass)
-    for entity_id, unique_id in LEGACY_ENTITIES.items():
-        entry = registry.async_get(entity_id)
-        if entry is None:
-            continue
-        if entry.platform == "template" and entry.unique_id == unique_id:
-            _LOGGER.info("Migrating legacy template registry entry %s", entity_id)
-            registry.async_remove(entity_id)
-        elif entry.platform not in (DOMAIN,):
-            _LOGGER.warning(
-                "Entity id %s is owned by platform %s; it will not be removed",
-                entity_id,
-                entry.platform,
-            )
-
-
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Zendure Totals sensors from the integration config entry."""
-    _migrate_legacy_registry_entries(hass)
     manager: ZendureTotalsManager = hass.data[DOMAIN][entry.entry_id]
     async_add_entities(
         [
