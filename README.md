@@ -4,7 +4,7 @@
 
 Intégration Home Assistant pour centraliser les appareils Zendure exposés par [Zendure HA](https://github.com/Zendure/Zendure-HA). Licence MIT.
 
-## Version 1.2.0 RC 2
+## Version 1.2.0 RC 3
 
 - Totaux dynamiques de capacité, niveau de charge, énergie et puissance.
 - Fiches et entités natives répliquées des SolarFlow et batteries ; les commandes existantes sont déléguées à Zendure HA.
@@ -38,3 +38,18 @@ Ne jamais retirer ou mettre à jour l'intégration pendant une recharge ou une r
 [Signaler un problème](https://github.com/hebrru/zendure_totals/issues) — préciser les versions, sans données personnelles.
 
 ☕ [Buy Me a Coffee](https://buymeacoffee.com/herbru01d)
+
+## Migration depuis les anciens capteurs Template
+
+Zendure Totals ne modifie ni ne supprime les entités créées par une autre intégration. Pour réutiliser les anciens identifiants, sauvegardez votre configuration et vérifiez les automatisations et tableaux de bord concernés.
+
+Supprimez manuellement les définitions Template concernées (YAML ou interface), rechargez l'intégration Template, puis retirez vous-même les éventuelles entrées orphelines du registre des entités. Faites cette opération avant d'ajouter Zendure Totals, ou renommez manuellement ses nouvelles entités une fois les anciens identifiants libérés.
+
+Identifiants historiques concernés :
+
+- `sensor.zendure_batterie_charge_totale`
+- `sensor.zendure_puissance_entree_totale`
+- `sensor.zendure_puissance_sortie_totale`
+- `sensor.zendure_temps_restant_ui`
+
+Cette migration est facultative : vous pouvez conserver vos capteurs Template et utiliser les nouveaux identifiants attribués par Home Assistant. La suppression ou le renommage d'une entité peut affecter ses réglages et son historique.
