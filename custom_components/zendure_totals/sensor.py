@@ -27,7 +27,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.event import async_call_later, async_track_state_change_event
 from homeassistant.util import dt as dt_util
 
-from . import DOMAIN, INTEGRATION_VERSION, SOURCE_DOMAIN
+from .const import DOMAIN, INTEGRATION_VERSION, SOURCE_DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 

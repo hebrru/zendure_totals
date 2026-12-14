@@ -5,16 +5,14 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 
-DOMAIN = "zendure_totals"
-SOURCE_DOMAIN = "zendure_ha"
-INTEGRATION_VERSION = "1.1.5"
+from .const import DOMAIN
+from .sensor import ZendureTotalsManager
+
 PLATFORMS: list[Platform] = [Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Zendure Totals from a config entry."""
-    from .sensor import ZendureTotalsManager
-
     manager = ZendureTotalsManager(hass)
     manager.start()
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = manager
